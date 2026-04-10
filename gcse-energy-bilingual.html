@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCSE Energy 能量 | AQA Physics 4.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080f;--surface:rgba(7,10,22,0.93);
+  --f-green:#4ade80;--f-blue:#60a5fa;--f-orange:#fb923c;
+  --f-red:#f87171;--f-purple:#c084fc;--f-yellow:#fde047;--f-teal:#2dd4bf;
+  --accent:#2dd4bf;--accent2:#4ade80;
+  --border:rgba(45,212,191,0.2);--text:#eef2f8;--muted:rgba(238,242,248,0.48);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans SC',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(45,212,191,0.07) 0%,transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(74,222,128,0.06) 0%,transparent 50%),radial-gradient(ellipse at 55% 90%,rgba(96,165,250,0.04) 0%,transparent 40%);pointer-events:none;z-index:0;}
+.container{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 80px;}
+
+header{text-align:center;padding:50px 20px 35px;}
+.header-badge{display:inline-block;background:rgba(45,212,191,0.1);border:1px solid var(--f-teal);color:var(--f-teal);font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:3px;padding:5px 16px;border-radius:20px;margin-bottom:18px;text-transform:uppercase;}
+h1{font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;background:linear-gradient(135deg,var(--f-teal),var(--f-green),var(--f-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:10px;}
+.subtitle-cn{font-size:1.5rem;color:rgba(238,242,248,0.55);font-weight:300;letter-spacing:5px;margin-bottom:6px;}
+.subtitle-en{font-family:'Space Mono',monospace;font-size:0.75rem;color:rgba(238,242,248,0.35);letter-spacing:2px;}
+
+.nav-tabs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:26px 0;}
+.tab-btn{background:rgba(7,10,22,0.8);border:1px solid var(--border);color:var(--muted);padding:9px 16px;border-radius:30px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;transition:all 0.3s;white-space:nowrap;}
+.tab-btn:hover,.tab-btn.active{background:rgba(45,212,191,0.1);border-color:var(--f-teal);color:var(--f-teal);box-shadow:0 0 18px rgba(45,212,191,0.15);}
+.tab-btn .cn{display:block;font-size:0.65rem;opacity:0.65;margin-top:2px;}
+
+.section{display:none;animation:fadeIn 0.35s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-title{font-family:'Orbitron',sans-serif;font-size:1.2rem;color:var(--f-teal);margin-bottom:5px;display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'';width:4px;height:22px;background:var(--f-teal);border-radius:2px;display:inline-block;}
+.section-cn{color:var(--muted);font-size:0.88rem;margin-bottom:20px;padding-left:14px;}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px;margin-top:16px;}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px;cursor:pointer;transition:all 0.3s;overflow:hidden;}
+.concept-card:hover{border-color:var(--f-teal);box-shadow:0 0 22px rgba(45,212,191,0.1);transform:translateY(-2px);}
+.concept-card.expanded{border-color:var(--f-blue);box-shadow:0 0 22px rgba(96,165,250,0.1);}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.card-icon{font-size:1.65rem;line-height:1;}
+.card-terms{flex:1;}
+.term-en{font-family:'Space Mono',monospace;font-size:0.88rem;color:var(--f-yellow);font-weight:700;}
+.term-cn{font-size:1rem;color:var(--text);margin-top:3px;}
+.term-pinyin{font-size:0.7rem;color:var(--muted);font-style:italic;margin-top:1px;}
+.expand-arrow{color:var(--muted);font-size:0.72rem;transition:transform 0.3s;margin-top:4px;}
+.concept-card.expanded .expand-arrow{transform:rotate(180deg);}
+.card-body{display:none;margin-top:13px;padding-top:13px;border-top:1px solid rgba(45,212,191,0.1);}
+.concept-card.expanded .card-body{display:block;}
+.def-en{font-size:0.82rem;color:rgba(238,242,248,0.8);line-height:1.6;margin-bottom:8px;}
+.def-cn{font-size:0.82rem;color:rgba(96,165,250,0.85);line-height:1.7;background:rgba(96,165,250,0.05);padding:8px 11px;border-radius:6px;border-left:2px solid var(--f-blue);}
+.key-fact{margin-top:8px;font-size:0.74rem;color:var(--f-yellow);font-family:'Space Mono',monospace;}
+.ht-badge{display:inline-block;font-size:0.62rem;font-family:'Space Mono',monospace;padding:2px 6px;border-radius:7px;background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.3);color:var(--f-purple);margin-left:5px;vertical-align:middle;}
+
+/* DIAGRAMS */
+.fbd-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:16px;}
+.fbd-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.fbd-tab{background:rgba(7,10,22,0.8);border:1px solid var(--border);color:var(--muted);padding:8px 15px;border-radius:20px;cursor:pointer;font-size:0.79rem;transition:all 0.3s;}
+.fbd-tab:hover,.fbd-tab.active{background:rgba(45,212,191,0.1);border-color:var(--f-teal);color:var(--f-teal);}
+.fbd-tab .cn{font-size:0.63rem;display:block;opacity:0.65;}
+.fbd-diagram{display:none;}
+.fbd-diagram.active{display:block;animation:fadeIn 0.25s ease;}
+.fbd-info{margin-top:14px;padding:13px 17px;background:rgba(96,165,250,0.05);border:1px solid rgba(96,165,250,0.16);border-radius:9px;}
+.fbd-title{font-family:'Space Mono',monospace;color:var(--f-yellow);font-size:0.8rem;margin-bottom:5px;}
+.fbd-rule{font-size:0.82rem;color:rgba(238,242,248,0.8);line-height:1.6;margin-bottom:3px;}
+
+/* SANKEY */
+.sankey-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:16px;}
+
+/* EQUATIONS */
+.eq-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:21px 24px;margin-bottom:13px;}
+.eq-name{font-size:0.98rem;color:var(--text);margin-bottom:3px;}
+.eq-name-cn{font-size:0.82rem;color:var(--muted);margin-bottom:11px;}
+.eq-formula{font-family:'Space Mono',monospace;font-size:1.35rem;color:var(--f-yellow);text-align:center;padding:15px;background:rgba(253,224,71,0.05);border-radius:8px;margin:11px 0;letter-spacing:1px;}
+.eq-badge{display:inline-block;font-size:0.65rem;font-family:'Space Mono',monospace;padding:2px 7px;border-radius:8px;margin-left:7px;vertical-align:middle;}
+.eq-badge.recall{background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.35);color:var(--f-red);}
+.eq-badge.given{background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.28);color:var(--f-green);}
+.eq-vars{font-size:0.8rem;color:rgba(238,242,248,0.7);line-height:1.9;}
+.eq-vars span{color:var(--f-blue);font-family:'Space Mono',monospace;}
+.worked-ex{margin-top:13px;padding:13px 15px;background:rgba(45,212,191,0.05);border:1px solid rgba(45,212,191,0.18);border-radius:7px;}
+.we-title{font-size:0.7rem;font-family:'Space Mono',monospace;color:var(--f-teal);letter-spacing:1px;margin-bottom:7px;}
+.we-body{font-size:0.8rem;color:rgba(238,242,248,0.8);line-height:1.8;}
+.we-body .step{color:var(--f-teal);font-family:'Space Mono',monospace;}
+.we-cn{font-size:0.78rem;color:rgba(45,212,191,0.6);margin-top:5px;line-height:1.6;}
+.spec-ref{font-size:0.65rem;font-family:'Space Mono',monospace;color:var(--muted);margin-bottom:11px;}
+
+/* GLOSSARY */
+.search-box{width:100%;padding:11px 20px;background:rgba(7,10,22,0.8);border:1px solid var(--border);border-radius:30px;color:var(--text);font-family:'Noto Sans SC',sans-serif;font-size:0.87rem;outline:none;margin-bottom:17px;transition:border-color 0.3s;}
+.search-box:focus{border-color:var(--f-teal);}
+.search-box::placeholder{color:rgba(238,242,248,0.3);}
+.glossary-table{width:100%;border-collapse:collapse;}
+.glossary-table th{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--f-teal);text-align:left;padding:10px 13px;border-bottom:1px solid rgba(45,212,191,0.15);letter-spacing:1px;text-transform:uppercase;}
+.glossary-table td{padding:10px 13px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;}
+.glossary-table tr:hover td{background:rgba(45,212,191,0.03);}
+.gl-en{font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--f-yellow);}
+.gl-cn{font-size:0.93rem;color:var(--text);margin:2px 0;}
+.gl-py{font-size:0.7rem;color:var(--muted);font-style:italic;}
+.gl-def{font-size:0.78rem;color:rgba(238,242,248,0.7);line-height:1.5;}
+.gl-def-cn{font-size:0.78rem;color:rgba(96,165,250,0.62);line-height:1.6;}
+
+/* QUIZ */
+.quiz-container{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:27px;margin-top:16px;}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:21px;}
+.progress-bar{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin:0 13px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--f-teal),var(--f-green));border-radius:2px;transition:width 0.5s ease;}
+.progress-text{font-family:'Space Mono',monospace;font-size:0.76rem;color:var(--muted);}
+.score-display{font-family:'Orbitron',sans-serif;font-size:0.86rem;color:var(--f-yellow);}
+.question-box{text-align:center;margin-bottom:20px;}
+.question-text{font-size:1.08rem;line-height:1.6;color:var(--text);margin-bottom:5px;}
+.question-cn{font-size:0.86rem;color:rgba(96,165,250,0.6);}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.option-btn{background:rgba(7,10,22,0.8);border:1px solid rgba(238,242,248,0.12);color:var(--text);padding:12px 13px;border-radius:10px;cursor:pointer;font-family:'Noto Sans SC',sans-serif;font-size:0.81rem;text-align:left;transition:all 0.3s;line-height:1.5;}
+.option-btn:hover:not(:disabled){border-color:var(--f-teal);background:rgba(45,212,191,0.06);}
+.option-btn.correct{border-color:var(--f-green);background:rgba(74,222,128,0.08);color:var(--f-green);}
+.option-btn.wrong{border-color:var(--f-red);background:rgba(248,113,113,0.08);color:var(--f-red);}
+.feedback-box{padding:12px 17px;border-radius:9px;font-size:0.86rem;line-height:1.6;display:none;margin-bottom:12px;}
+.feedback-box.show{display:block;}
+.feedback-box.correct{background:rgba(74,222,128,0.07);border:1px solid var(--f-green);color:var(--f-green);}
+.feedback-box.wrong{background:rgba(248,113,113,0.07);border:1px solid var(--f-red);color:var(--f-red);}
+.next-btn{display:none;width:100%;padding:12px;background:linear-gradient(135deg,var(--f-teal),var(--f-green));border:none;border-radius:10px;color:#070a0f;font-family:'Orbitron',sans-serif;font-size:0.86rem;cursor:pointer;font-weight:700;transition:all 0.3s;}
+.next-btn.show{display:block;}
+.next-btn:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 5px 18px rgba(45,212,191,0.25);}
+.quiz-result{text-align:center;padding:26px;display:none;}
+.quiz-result.show{display:block;}
+.result-score{font-family:'Orbitron',sans-serif;font-size:2.7rem;background:linear-gradient(135deg,var(--f-yellow),var(--f-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.result-msg{font-size:1.03rem;margin-bottom:4px;}
+.result-cn{font-size:0.86rem;color:var(--muted);margin-bottom:20px;}
+.restart-btn{padding:10px 26px;background:transparent;border:1px solid var(--f-teal);color:var(--f-teal);border-radius:30px;cursor:pointer;font-family:'Space Mono',monospace;font-size:0.8rem;transition:all 0.3s;}
+.restart-btn:hover{background:rgba(45,212,191,0.08);}
+
+/* ENERGY STORES TABLE */
+.stores-table{width:100%;border-collapse:collapse;margin-top:16px;}
+.stores-table th{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--f-teal);padding:10px 12px;border-bottom:1px solid rgba(45,212,191,0.2);text-align:left;letter-spacing:1px;}
+.stores-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.82rem;vertical-align:top;}
+.stores-table tr:hover td{background:rgba(45,212,191,0.03);}
+
+@media(max-width:600px){.options-grid{grid-template-columns:1fr;}.cards-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="header-badge">GCSE Physics · Year 10/11 · AQA 4.1 · Higher Tier</div>
+  <h1>ENERGY</h1>
+  <div class="subtitle-cn">能量</div>
+  <div class="subtitle-en">Interactive Bilingual Revision Resource · Higher Tier · 互动双语复习资源（高级）</div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab(event,'concepts')">Key Concepts<span class="cn">核心概念</span></button>
+  <button class="tab-btn" onclick="showTab(event,'diagrams')">Energy Diagrams<span class="cn">能量图示</span></button>
+  <button class="tab-btn" onclick="showTab(event,'stores')">Stores &amp; Transfers<span class="cn">存储与转移</span></button>
+  <button class="tab-btn" onclick="showTab(event,'equations')">Equations<span class="cn">公式</span></button>
+  <button class="tab-btn" onclick="showTab(event,'glossary')">Glossary<span class="cn">词汇表</span></button>
+  <button class="tab-btn" onclick="showTab(event,'quiz')">Quiz<span class="cn">测验</span></button>
+</nav>
+
+<!-- ══ CONCEPTS ══ -->
+<div class="section active" id="section-concepts">
+  <div class="section-title">Key Concepts</div>
+  <div class="section-cn">核心概念 — Click each card to expand · 点击卡片展开</div>
+
+  <div style="background:rgba(45,212,191,0.07);border:1px solid rgba(45,212,191,0.2);border-radius:10px;padding:11px 17px;margin-bottom:16px;font-size:0.8rem;color:rgba(238,242,248,0.62);line-height:1.6;">
+    ⚡ <strong style="color:var(--f-teal)">AQA Higher Tier 4.1</strong> — Energy covers stores and transfers, conservation of energy, efficiency, power, and national/global energy resources. Higher Tier adds <span class="ht-badge">HT</span> content: specific heat capacity practical calculations, and detailed thermal insulation analysis.<br>
+    <span style="font-size:0.76rem;color:rgba(45,212,191,0.55)">能量章节涵盖能量存储与转移、能量守恒、效率、功率及国家/全球能源资源。高级内容包含：比热容实验计算和详细的热绝缘分析。</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🔋</div>
+        <div class="card-terms">
+          <div class="term-en">Energy Stores</div>
+          <div class="term-cn">能量存储</div>
+          <div class="term-pinyin">néng liàng cún chǔ</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Energy is stored in different ways: kinetic, gravitational potential, elastic potential, chemical, thermal (internal), nuclear, electrostatic, and magnetic. Energy can be transferred between stores but the total amount always remains the same.</div>
+        <div class="def-cn">能量以不同方式存储：动能、重力势能、弹性势能、化学能、热能（内能）、核能、静电能和磁能。能量可以在存储之间转移，但总量始终保持不变。</div>
+        <div class="key-fact">▸ 8 energy stores to know: kinetic, GPE, elastic, chemical, thermal, nuclear, electrostatic, magnetic</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🔄</div>
+        <div class="card-terms">
+          <div class="term-en">Energy Transfers</div>
+          <div class="term-cn">能量转移</div>
+          <div class="term-pinyin">néng liàng zhuǎn yí</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Energy is transferred between stores by four pathways: mechanically (by a force), electrically (by a current), by heating, and by radiation (light, sound, etc.). A useful way to describe processes is to state which stores are involved and which pathway is used.</div>
+        <div class="def-cn">能量通过四种途径在存储间转移：机械方式（通过力）、电方式（通过电流）、加热方式和辐射方式（光、声等）。描述过程的有效方法是说明涉及哪些存储以及使用哪种途径。</div>
+        <div class="key-fact">▸ Pathways: mechanical, electrical, heating, radiation 四种转移途径</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">⚖️</div>
+        <div class="card-terms">
+          <div class="term-en">Conservation of Energy</div>
+          <div class="term-cn">能量守恒</div>
+          <div class="term-pinyin">néng liàng shǒu héng</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Energy cannot be created or destroyed — only transferred between stores or dissipated. The total energy in a closed system remains constant. This is the Law of Conservation of Energy, one of the most fundamental laws in physics.</div>
+        <div class="def-cn">能量不能被创造或消灭——只能在存储间转移或耗散。封闭系统中的总能量保持不变。这是能量守恒定律，物理学最基本的定律之一。</div>
+        <div class="key-fact">▸ Energy is never "used up" — it is always transferred somewhere 能量永远不会"用尽"</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">♻️</div>
+        <div class="card-terms">
+          <div class="term-en">Dissipation of Energy</div>
+          <div class="term-cn">能量耗散</div>
+          <div class="term-pinyin">néng liàng hào sàn</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Useful energy is the energy transferred to where it is wanted. Wasted energy is transferred to stores that are not useful — usually thermal energy of the surroundings. Dissipated energy spreads out and becomes less useful. It cannot be recovered.</div>
+        <div class="def-cn">有用能量是转移到所需位置的能量。浪费的能量转移到无用的存储中——通常是周围环境的热能。耗散的能量扩散并变得不那么有用，无法回收。</div>
+        <div class="key-fact">▸ Most "wasted" energy ends up as thermal energy of the surroundings 大多数"浪费"的能量最终成为环境热能</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">📊</div>
+        <div class="card-terms">
+          <div class="term-en">Efficiency</div>
+          <div class="term-cn">效率</div>
+          <div class="term-pinyin">xiào lǜ</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Efficiency measures how much of the input energy is usefully transferred. It has no units and is always between 0 and 1 (or 0% and 100%). No real device is 100% efficient — some energy is always dissipated as heat.</div>
+        <div class="def-cn">效率衡量输入能量中有多少被有效转移。无单位，始终在0到1之间（或0%到100%）。没有真实设备能达到100%效率——总有一些能量以热量形式耗散。</div>
+        <div class="key-fact">▸ Efficiency = useful output ÷ total input (can express as decimal or %)</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">⚡</div>
+        <div class="card-terms">
+          <div class="term-en">Power</div>
+          <div class="term-cn">功率</div>
+          <div class="term-pinyin">gōng lǜ</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Power is the rate of energy transfer — the amount of energy transferred per second. Unit: watt (W). 1 W = 1 J/s. A more powerful device transfers the same amount of energy in less time. Power can also equal force × velocity.</div>
+        <div class="def-cn">功率是能量转移的速率——每秒转移的能量。单位：瓦特（W）。1 W = 1 J/s。功率更大的设备在更短时间内转移相同能量。功率也等于力×速度。</div>
+        <div class="key-fact">▸ P = E/t or P = W/t &nbsp;|&nbsp; 1 kW = 1000 W &nbsp;|&nbsp; 1 MW = 10⁶ W</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🌡️</div>
+        <div class="card-terms">
+          <div class="term-en">Specific Heat Capacity</div>
+          <div class="term-cn">比热容</div>
+          <div class="term-pinyin">bǐ rè róng</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">The specific heat capacity (c) of a substance is the amount of energy needed to raise the temperature of 1 kg of the substance by 1°C. Unit: J/kg°C. Water has a very high SHC (4200 J/kg°C), making it ideal for heating systems.</div>
+        <div class="def-cn">物质的比热容（c）是将1千克该物质温度升高1°C所需的能量。单位：J/kg°C。水的比热容很高（4200 J/kg°C），使其成为供热系统的理想材料。</div>
+        <div class="key-fact">▸ E = mcΔθ &nbsp;|&nbsp; Water: c = 4200 J/kg°C &nbsp;|&nbsp; Aluminium: c = 900 J/kg°C</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🏠</div>
+        <div class="card-terms">
+          <div class="term-en">Thermal Insulation</div>
+          <div class="term-cn">热绝缘</div>
+          <div class="term-pinyin">rè jué yuán</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Reducing energy loss from buildings saves money and reduces carbon emissions. Methods include: loft insulation (reduces convection &amp; conduction), cavity wall insulation, double-glazed windows (trapped air is a poor conductor), draught-proofing, and thick curtains.</div>
+        <div class="def-cn">减少建筑物的能量损失可以节省资金并减少碳排放。方法包括：阁楼隔热（减少对流和传导）、空腔墙绝热、双层玻璃窗（封闭空气是不良导体）、防风缝隙处理和厚窗帘。</div>
+        <div class="key-fact">▸ U-value: lower = better insulator 数值越低=绝热性越好</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🌊</div>
+        <div class="card-terms">
+          <div class="term-en">Renewable Energy Resources</div>
+          <div class="term-cn">可再生能源</div>
+          <div class="term-pinyin">kě zài shēng néng yuán</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Renewable resources will not run out and are replenished naturally: solar, wind, hydroelectric (HEP), tidal, wave, geothermal, and biofuel. Advantages: no fuel costs, low carbon emissions. Disadvantages: often unreliable (depend on weather), high setup costs, may affect wildlife/landscape.</div>
+        <div class="def-cn">可再生资源不会耗尽，可自然补充：太阳能、风能、水力发电（HEP）、潮汐能、波浪能、地热能和生物燃料。优点：无燃料成本，低碳排放。缺点：往往不稳定（依赖天气），建设成本高，可能影响野生动物/景观。</div>
+        <div class="key-fact">▸ Solar, wind, HEP, tidal, wave, geothermal, biofuel — 7 renewables 七种可再生能源</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🛢️</div>
+        <div class="card-terms">
+          <div class="term-en">Non-Renewable Energy Resources</div>
+          <div class="term-cn">不可再生能源</div>
+          <div class="term-pinyin">bù kě zài shēng néng yuán</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Non-renewables will eventually run out: coal, oil, natural gas (fossil fuels) and nuclear fuel (uranium). Fossil fuels release CO₂ when burned, contributing to climate change. Nuclear fuel produces no direct CO₂ but creates radioactive waste. All are reliable and can produce large amounts of energy on demand.</div>
+        <div class="def-cn">不可再生能源最终会耗尽：煤炭、石油、天然气（化石燃料）和核燃料（铀）。化石燃料燃烧时释放CO₂，导致气候变化。核燃料不直接产生CO₂但产生放射性废料。所有非可再生能源都很可靠，可按需产生大量能量。</div>
+        <div class="key-fact">▸ Coal, oil, gas, nuclear — advantages: reliable on demand 按需可靠供能</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">📈</div>
+        <div class="card-terms">
+          <div class="term-en">Global Energy Trends</div>
+          <div class="term-cn">全球能源趋势</div>
+          <div class="term-pinyin">quán qiú néng yuán qū shì</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">Global energy demand is increasing due to population growth and rising living standards. Currently over 80% of global energy comes from fossil fuels. The challenge is transitioning to lower-carbon energy while maintaining reliable, affordable supply. Different countries face different challenges based on resources and development level.</div>
+        <div class="def-cn">由于人口增长和生活水平提高，全球能源需求不断增加。目前全球超过80%的能源来自化石燃料。挑战在于在保持可靠、廉价供应的同时向低碳能源过渡。不同国家因资源和发展水平不同而面临不同挑战。</div>
+        <div class="key-fact">▸ Consider: reliability, cost, environmental impact, political factors 考虑：可靠性、成本、环境影响、政治因素</div>
+      </div>
+    </div>
+
+    <div class="concept-card" onclick="toggleCard(this)">
+      <div class="card-header">
+        <div class="card-icon">🔥</div>
+        <div class="card-terms">
+          <div class="term-en">Internal Energy</div>
+          <div class="term-cn">内能</div>
+          <div class="term-pinyin">nèi néng</div>
+        </div>
+        <div class="expand-arrow">▼</div>
+      </div>
+      <div class="card-body">
+        <div class="def-en">The internal energy of a system is the total kinetic and potential energy of all the particles within it. Heating a system increases its internal energy — either increasing the temperature (KE of particles) or causing a change of state (PE of particles). Temperature measures average KE per particle.</div>
+        <div class="def-cn">系统的内能是其中所有粒子的动能和势能的总和。加热系统会增加其内能——要么升高温度（粒子动能增加）要么引起状态变化（粒子势能变化）。温度衡量每个粒子的平均动能。</div>
+        <div class="key-fact">▸ During a change of state, temperature stays constant — energy goes into changing state 状态变化时温度不变</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ DIAGRAMS ══ -->
+<div class="section" id="section-diagrams">
+  <div class="section-title">Energy Diagrams</div>
+  <div class="section-cn">能量图示 — Click tabs to switch · 点击标签切换</div>
+
+  <div class="fbd-box">
+    <div class="fbd-tabs">
+      <button class="fbd-tab active" onclick="showFBD(event,'fbd-sankey')">Sankey Diagram<span class="cn">桑基图</span></button>
+      <button class="fbd-tab" onclick="showFBD(event,'fbd-gpe')">GPE &amp; KE<span class="cn">重力势能与动能</span></button>
+      <button class="fbd-tab" onclick="showFBD(event,'fbd-shc')">Specific Heat Capacity<span class="cn">比热容</span></button>
+      <button class="fbd-tab" onclick="showFBD(event,'fbd-resources')">Energy Resources<span class="cn">能源资源</span></button>
+    </div>
+
+    <!-- SANKEY DIAGRAM -->
+    <div class="fbd-diagram active" id="fbd-sankey">
+      <svg viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;">
+        <!-- Input arrow -->
+        <rect x="20" y="110" width="100" height="80" rx="4" fill="rgba(45,212,191,0.15)" stroke="var(--f-teal)" stroke-width="2"/>
+        <text x="70" y="148" fill="var(--f-teal)" font-size="10" font-family="Space Mono" text-anchor="middle">INPUT</text>
+        <text x="70" y="162" fill="var(--f-teal)" font-size="9" font-family="Space Mono" text-anchor="middle">100 J</text>
+        <text x="70" y="178" fill="rgba(45,212,191,0.6)" font-size="9" font-family="Noto Sans SC" text-anchor="middle">输入</text>
+
+        <!-- Main flow to right -->
+        <path d="M120,120 L280,120 L280,170 L120,170 Z" fill="rgba(45,212,191,0.12)" stroke="var(--f-teal)" stroke-width="1"/>
+
+        <!-- Useful output (larger) -->
+        <path d="M280,120 L480,110 L480,160 L280,170 Z" fill="rgba(74,222,128,0.15)" stroke="var(--f-green)" stroke-width="1.5"/>
+        <text x="370" y="138" fill="var(--f-green)" font-size="11" font-family="Space Mono" text-anchor="middle">USEFUL</text>
+        <text x="370" y="152" fill="var(--f-green)" font-size="10" font-family="Space Mono" text-anchor="middle">75 J</text>
+        <text x="370" y="165" fill="rgba(74,222,128,0.6)" font-size="9" font-family="Noto Sans SC" text-anchor="middle">有用能量</text>
+
+        <!-- Wasted output (smaller, going upward) -->
+        <path d="M280,120 L340,120 L340,50 L280,110 Z" fill="rgba(248,113,113,0.15)" stroke="var(--f-red)" stroke-width="1.5"/>
+        <text x="310" y="90" fill="var(--f-red)" font-size="10" font-family="Space Mono" text-anchor="middle">WASTED</text>
+        <text x="310" y="104" fill="var(--f-red)" font-size="9" font-family="Space Mono" text-anchor="middle">25 J heat</text>
+        <text x="310" y="48" fill="rgba(248,113,113,0.6)" font-size="9" font-family="Noto Sans SC" text-anchor="middle">浪费热能</text>
+
+        <!-- Efficiency label -->
+        <rect x="160" y="210" width="240" height="50" rx="8" fill="rgba(253,224,71,0.07)" stroke="rgba(253,224,71,0.3)" stroke-width="1"/>
+        <text x="280" y="232" fill="var(--f-yellow)" font-size="11" font-family="Space Mono" text-anchor="middle">Efficiency = 75/100 = 0.75 (75%)</text>
+        <text x="280" y="250" fill="rgba(253,224,71,0.6)" font-size="10" font-family="Noto Sans SC" text-anchor="middle">效率 = 有用输出 ÷ 总输入 = 75%</text>
+
+        <text x="290" y="290" fill="rgba(238,242,248,0.3)" font-size="9" font-family="Space Mono" text-anchor="middle">Arrow width is proportional to energy 箭头宽度与能量成正比</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Sankey Diagram — Visualising Energy Transfers 桑基图——能量转移可视化</div>
+        <div class="fbd-rule">• Arrow width is proportional to the amount of energy — wider = more energy 箭头宽度与能量成正比</div>
+        <div class="fbd-rule">• Useful energy continues straight; wasted energy branches off (usually upward as heat) 有用能量直行，浪费能量分叉（通常向上表示热量）</div>
+        <div class="fbd-rule">• Total energy in = total energy out (conservation of energy) 总输入=总输出（能量守恒）</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 从桑基图读取效率：有用输出箭头宽度÷输入箭头宽度。</div>
+      </div>
+    </div>
+
+    <!-- GPE AND KE -->
+    <div class="fbd-diagram" id="fbd-gpe">
+      <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;">
+        <defs>
+          <marker id="aTeal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2dd4bf"/></marker>
+          <marker id="aGreen2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4ade80"/></marker>
+        </defs>
+        <!-- Ground -->
+        <line x1="60" y1="260" x2="500" y2="260" stroke="rgba(238,242,248,0.3)" stroke-width="2"/>
+        <!-- Cliff / height indicator -->
+        <rect x="60" y="80" width="15" height="180" rx="2" fill="rgba(45,212,191,0.1)" stroke="rgba(45,212,191,0.3)" stroke-width="1"/>
+        <!-- Height arrow -->
+        <line x1="30" y1="80" x2="30" y2="258" stroke="var(--f-teal)" stroke-width="1.5" marker-end="url(#aTeal)" marker-start="url(#aTealR)"/>
+        <text x="22" y="175" fill="var(--f-teal)" font-size="11" font-family="Space Mono" text-anchor="middle" transform="rotate(-90,22,175)">h (height)</text>
+        <defs><marker id="aTealR" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto-start-reverse"><path d="M0,0 L0,6 L8,3 z" fill="#2dd4bf"/></marker></defs>
+
+        <!-- Ball at top (high GPE, zero KE) -->
+        <circle cx="140" cy="70" r="18" fill="rgba(45,212,191,0.2)" stroke="var(--f-teal)" stroke-width="2"/>
+        <text x="140" y="55" fill="var(--f-teal)" font-size="9" font-family="Space Mono" text-anchor="middle">GPE = mgh</text>
+        <text x="140" y="43" fill="rgba(45,212,191,0.7)" font-size="9" font-family="Noto Sans SC" text-anchor="middle">重力势能最大</text>
+        <text x="180" y="68" fill="rgba(74,222,128,0.5)" font-size="9" font-family="Space Mono">KE = 0</text>
+
+        <!-- Arrow showing fall -->
+        <line x1="140" y1="90" x2="140" y2="235" stroke="rgba(238,242,248,0.2)" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#aGreen2)"/>
+
+        <!-- Ball mid-fall -->
+        <circle cx="280" cy="165" r="14" fill="rgba(74,222,128,0.15)" stroke="var(--f-green)" stroke-width="2"/>
+        <text x="320" y="152" fill="var(--f-teal)" font-size="9" font-family="Space Mono">GPE decreasing</text>
+        <text x="320" y="165" fill="var(--f-green)" font-size="9" font-family="Space Mono">KE increasing</text>
+        <text x="320" y="178" fill="rgba(253,224,71,0.6)" font-size="9" font-family="Space Mono">GPE → KE</text>
+        <text x="320" y="190" fill="rgba(253,224,71,0.4)" font-size="9" font-family="Noto Sans SC">重力势能→动能</text>
+
+        <!-- Ball at bottom -->
+        <circle cx="140" cy="248" r="14" fill="rgba(74,222,128,0.2)" stroke="var(--f-green)" stroke-width="2"/>
+        <text x="140" y="283" fill="var(--f-green)" font-size="9" font-family="Space Mono" text-anchor="middle">KE = ½mv²</text>
+        <text x="140" y="296" fill="rgba(74,222,128,0.6)" font-size="9" font-family="Noto Sans SC" text-anchor="middle">动能最大</text>
+
+        <!-- Energy bar charts on right -->
+        <text x="460" y="30" fill="rgba(238,242,248,0.5)" font-size="9" font-family="Space Mono" text-anchor="middle">Energy at top</text>
+        <rect x="440" y="35" width="20" height="80" rx="2" fill="rgba(45,212,191,0.4)" stroke="var(--f-teal)" stroke-width="1"/>
+        <text x="450" y="130" fill="var(--f-teal)" font-size="8" font-family="Space Mono" text-anchor="middle">GPE</text>
+        <rect x="470" y="95" width="20" height="20" rx="2" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.3)" stroke-width="1"/>
+        <text x="480" y="130" fill="rgba(74,222,128,0.4)" font-size="8" font-family="Space Mono" text-anchor="middle">KE</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Gravitational Potential Energy ↔ Kinetic Energy 重力势能↔动能</div>
+        <div class="fbd-rule">• At the top: maximum GPE, zero KE (if stationary). GPE = mgh 顶部：重力势能最大，动能为零</div>
+        <div class="fbd-rule">• As it falls: GPE transfers to KE. If no air resistance: GPE lost = KE gained 下落：重力势能转为动能</div>
+        <div class="fbd-rule">• At the bottom (just before impact): minimum GPE, maximum KE. KE = ½mv² 底部：动能最大</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 若有空气阻力，部分能量转化为热能，KE获得量小于GPE损失量。</div>
+      </div>
+    </div>
+
+    <!-- SPECIFIC HEAT CAPACITY -->
+    <div class="fbd-diagram" id="fbd-shc">
+      <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;height:auto;display:block;margin:0 auto;">
+        <!-- Beaker -->
+        <path d="M180,60 L155,240 L345,240 L320,60 Z" fill="rgba(45,212,191,0.06)" stroke="var(--f-teal)" stroke-width="2"/>
+        <path d="M183,62 L158,235 L342,235 L317,62 Z" fill="rgba(96,165,250,0.07)"/>
+        <!-- Water label -->
+        <text x="250" y="155" fill="var(--f-blue)" font-size="13" font-family="Space Mono" text-anchor="middle">WATER</text>
+        <text x="250" y="172" fill="rgba(96,165,250,0.6)" font-size="12" font-family="Noto Sans SC" text-anchor="middle">水 (c = 4200 J/kg°C)</text>
+        <!-- Heater element -->
+        <rect x="200" y="200" width="100" height="12" rx="3" fill="rgba(248,113,113,0.3)" stroke="var(--f-red)" stroke-width="1.5"/>
+        <text x="250" y="228" fill="var(--f-red)" font-size="9" font-family="Space Mono" text-anchor="middle">Immersion heater 浸入式加热器</text>
+        <!-- Power supply wires -->
+        <line x1="200" y1="206" x2="150" y2="206" stroke="var(--f-red)" stroke-width="1.5"/>
+        <line x1="300" y1="206" x2="350" y2="206" stroke="var(--f-red)" stroke-width="1.5"/>
+        <rect x="130" y="190" width="20" height="30" rx="3" fill="rgba(248,113,113,0.1)" stroke="var(--f-red)" stroke-width="1"/>
+        <rect x="350" y="190" width="20" height="30" rx="3" fill="rgba(248,113,113,0.1)" stroke="var(--f-red)" stroke-width="1"/>
+        <text x="120" y="185" fill="var(--f-red)" font-size="9" font-family="Space Mono">+</text>
+        <text x="372" y="185" fill="var(--f-red)" font-size="9" font-family="Space Mono">−</text>
+        <!-- Thermometer -->
+        <rect x="262" y="70" width="8" height="120" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(238,242,248,0.4)" stroke-width="1"/>
+        <rect x="263" y="130" width="6" height="59" rx="3" fill="rgba(248,113,113,0.5)"/>
+        <circle cx="266" cy="192" r="6" fill="rgba(248,113,113,0.7)" stroke="var(--f-red)" stroke-width="1"/>
+        <text x="280" y="90" fill="rgba(238,242,248,0.6)" font-size="9" font-family="Space Mono">θ₁ → θ₂</text>
+        <text x="280" y="103" fill="rgba(238,242,248,0.4)" font-size="9" font-family="Noto Sans SC">温度变化 Δθ</text>
+
+        <!-- Formula box -->
+        <rect x="400" y="80" width="145" height="90" rx="8" fill="rgba(253,224,71,0.07)" stroke="rgba(253,224,71,0.3)" stroke-width="1"/>
+        <text x="472" y="102" fill="var(--f-yellow)" font-size="11" font-family="Space Mono" text-anchor="middle">E = mcΔθ</text>
+        <text x="472" y="120" fill="rgba(238,242,248,0.6)" font-size="9" font-family="Space Mono" text-anchor="middle">E = energy (J)</text>
+        <text x="472" y="134" fill="rgba(238,242,248,0.6)" font-size="9" font-family="Space Mono" text-anchor="middle">m = mass (kg)</text>
+        <text x="472" y="148" fill="rgba(238,242,248,0.6)" font-size="9" font-family="Space Mono" text-anchor="middle">c = SHC (J/kg°C)</text>
+        <text x="472" y="162" fill="rgba(238,242,248,0.6)" font-size="9" font-family="Space Mono" text-anchor="middle">Δθ = temp change</text>
+
+        <text x="250" y="270" fill="rgba(238,242,248,0.35)" font-size="9" font-family="Space Mono" text-anchor="middle">Required practical: measure c of a substance 必做实验：测量物质的比热容</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Specific Heat Capacity — E = mcΔθ 比热容</div>
+        <div class="fbd-rule">• E = mcΔθ: the more mass, the higher the SHC, or the greater the temperature change, the more energy needed 质量越大、比热容越高或温度变化越大，所需能量越多</div>
+        <div class="fbd-rule">• Required practical: use a heater of known power (P = E/t → E = Pt) to heat a known mass, measure Δθ, calculate c 必做实验：用已知功率加热已知质量，测量温度变化，计算比热容</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 水的比热容大（4200 J/kg°C），因此升温慢但储热多——这就是为什么它在中央供暖系统中广泛使用。</div>
+      </div>
+    </div>
+
+    <!-- ENERGY RESOURCES COMPARISON -->
+    <div class="fbd-diagram" id="fbd-resources">
+      <svg viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;">
+        <!-- Column headers -->
+        <text x="85" y="25" fill="rgba(238,242,248,0.7)" font-size="10" font-family="Space Mono" text-anchor="middle">Resource 资源</text>
+        <text x="200" y="25" fill="var(--f-teal)" font-size="10" font-family="Space Mono" text-anchor="middle">Reliable? 可靠？</text>
+        <text x="310" y="25" fill="var(--f-green)" font-size="10" font-family="Space Mono" text-anchor="middle">CO₂? 碳排放？</text>
+        <text x="430" y="25" fill="var(--f-yellow)" font-size="10" font-family="Space Mono" text-anchor="middle">Renewable? 可再生？</text>
+        <line x1="20" y1="30" x2="560" y2="30" stroke="rgba(238,242,248,0.15)" stroke-width="1"/>
+
+        <!-- Rows -->
+        <!-- Coal -->
+        <text x="85" y="52" fill="rgba(251,146,60,0.9)" font-size="10" font-family="Space Mono" text-anchor="middle">Coal 煤</text>
+        <text x="200" y="52" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <text x="310" y="52" fill="var(--f-red)" font-size="13" text-anchor="middle">✗ High</text>
+        <text x="430" y="52" fill="var(--f-red)" font-size="13" text-anchor="middle">✗</text>
+        <!-- Oil -->
+        <text x="85" y="75" fill="rgba(251,146,60,0.9)" font-size="10" font-family="Space Mono" text-anchor="middle">Oil 石油</text>
+        <text x="200" y="75" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <text x="310" y="75" fill="var(--f-red)" font-size="13" text-anchor="middle">✗ High</text>
+        <text x="430" y="75" fill="var(--f-red)" font-size="13" text-anchor="middle">✗</text>
+        <!-- Gas -->
+        <text x="85" y="98" fill="rgba(251,146,60,0.9)" font-size="10" font-family="Space Mono" text-anchor="middle">Gas 天然气</text>
+        <text x="200" y="98" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <text x="310" y="98" fill="var(--f-orange)" font-size="10" text-anchor="middle">Medium</text>
+        <text x="430" y="98" fill="var(--f-red)" font-size="13" text-anchor="middle">✗</text>
+        <!-- Nuclear -->
+        <text x="85" y="121" fill="var(--f-purple)" font-size="10" font-family="Space Mono" text-anchor="middle">Nuclear 核</text>
+        <text x="200" y="121" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <text x="310" y="121" fill="var(--f-green)" font-size="10" text-anchor="middle">✓ Low (ops)</text>
+        <text x="430" y="121" fill="var(--f-red)" font-size="13" text-anchor="middle">✗</text>
+        <line x1="20" y1="130" x2="560" y2="130" stroke="rgba(238,242,248,0.1)" stroke-width="1" stroke-dasharray="5,4"/>
+        <!-- Solar -->
+        <text x="85" y="153" fill="var(--f-yellow)" font-size="10" font-family="Space Mono" text-anchor="middle">Solar 太阳</text>
+        <text x="200" y="153" fill="var(--f-orange)" font-size="10" text-anchor="middle">~ Weather</text>
+        <text x="310" y="153" fill="var(--f-green)" font-size="13" text-anchor="middle">✓ None</text>
+        <text x="430" y="153" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <!-- Wind -->
+        <text x="85" y="176" fill="var(--f-teal)" font-size="10" font-family="Space Mono" text-anchor="middle">Wind 风</text>
+        <text x="200" y="176" fill="var(--f-orange)" font-size="10" text-anchor="middle">~ Weather</text>
+        <text x="310" y="176" fill="var(--f-green)" font-size="13" text-anchor="middle">✓ None</text>
+        <text x="430" y="176" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <!-- HEP -->
+        <text x="85" y="199" fill="var(--f-blue)" font-size="10" font-family="Space Mono" text-anchor="middle">HEP 水电</text>
+        <text x="200" y="199" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <text x="310" y="199" fill="var(--f-green)" font-size="13" text-anchor="middle">✓ None</text>
+        <text x="430" y="199" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <!-- Tidal -->
+        <text x="85" y="222" fill="var(--f-blue)" font-size="10" font-family="Space Mono" text-anchor="middle">Tidal 潮汐</text>
+        <text x="200" y="222" fill="var(--f-green)" font-size="13" text-anchor="middle">✓ (Pred.)</text>
+        <text x="310" y="222" fill="var(--f-green)" font-size="13" text-anchor="middle">✓ None</text>
+        <text x="430" y="222" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <!-- Geothermal -->
+        <text x="85" y="245" fill="var(--f-red)" font-size="10" font-family="Space Mono" text-anchor="middle">Geotherm. 地热</text>
+        <text x="200" y="245" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <text x="310" y="245" fill="var(--f-green)" font-size="13" text-anchor="middle">✓ Low</text>
+        <text x="430" y="245" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <!-- Biofuel -->
+        <text x="85" y="268" fill="var(--f-green)" font-size="10" font-family="Space Mono" text-anchor="middle">Biofuel 生物燃料</text>
+        <text x="200" y="268" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+        <text x="310" y="268" fill="var(--f-orange)" font-size="10" text-anchor="middle">Medium (net)</text>
+        <text x="430" y="268" fill="var(--f-green)" font-size="13" text-anchor="middle">✓</text>
+      </svg>
+      <div class="fbd-info">
+        <div class="fbd-title">Energy Resource Comparison 能源资源比较</div>
+        <div class="fbd-rule">• Fossil fuels: reliable on demand, but high CO₂, non-renewable 化石燃料：可靠但高碳排放，不可再生</div>
+        <div class="fbd-rule">• Solar and wind: zero emissions but intermittent — need backup or storage 太阳能和风能：零排放但不稳定，需要备用或储存</div>
+        <div class="fbd-rule">• HEP and tidal: reliable and renewable — but require specific geography 水电和潮汐：可靠且可再生，但需要特定地理条件</div>
+        <div class="fbd-rule" style="color:rgba(96,165,250,0.7)">• 选择能源需权衡：可靠性、成本、环境影响、政治因素和地理条件。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STORES & TRANSFERS ══ -->
+<div class="section" id="section-stores">
+  <div class="section-title">Energy Stores &amp; Transfers</div>
+  <div class="section-cn">能量存储与转移 — The 8 stores and 4 pathways</div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:16px;overflow-x:auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--f-yellow);margin-bottom:14px;">🔋 The 8 Energy Stores 八种能量存储</div>
+    <table class="stores-table">
+      <thead>
+        <tr>
+          <th>Store 存储</th>
+          <th>Chinese 中文</th>
+          <th>Description 描述</th>
+          <th>Example 示例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--f-teal);font-family:'Space Mono',monospace;">Kinetic</td>
+          <td>动能 <span style="color:var(--muted);font-size:0.75rem;">dòng néng</span></td>
+          <td>Energy of a moving object</td>
+          <td style="color:rgba(238,242,248,0.6);">Moving car, flying ball 行驶的汽车</td>
+        </tr>
+        <tr>
+          <td style="color:var(--f-green);font-family:'Space Mono',monospace;">Gravitational PE</td>
+          <td>重力势能 <span style="color:var(--muted);font-size:0.75rem;">zhòng lì shì néng</span></td>
+          <td>Energy due to height above ground</td>
+          <td style="color:rgba(238,242,248,0.6);">Ball held high, water in dam 水坝中的水</td>
+        </tr>
+        <tr>
+          <td style="color:var(--f-orange);font-family:'Space Mono',monospace;">Elastic PE</td>
+          <td>弹性势能 <span style="color:var(--muted);font-size:0.75rem;">tán xìng shì néng</span></td>
+          <td>Energy in a stretched/compressed object</td>
+          <td style="color:rgba(238,242,248,0.6);">Stretched spring, squashed ball 拉伸的弹簧</td>
+        </tr>
+        <tr>
+          <td style="color:var(--f-red);font-family:'Space Mono',monospace;">Chemical</td>
+          <td>化学能 <span style="color:var(--muted);font-size:0.75rem;">huà xué néng</span></td>
+          <td>Energy stored in chemical bonds</td>
+          <td style="color:rgba(238,242,248,0.6);">Food, fuel, batteries 食物、燃料、电池</td>
+        </tr>
+        <tr>
+          <td style="color:var(--f-yellow);font-family:'Space Mono',monospace;">Thermal</td>
+          <td>热能（内能）<span style="color:var(--muted);font-size:0.75rem;">rè néng</span></td>
+          <td>KE + PE of particles in a substance</td>
+          <td style="color:rgba(238,242,248,0.6);">Hot water, warm air 热水、暖气</td>
+        </tr>
+        <tr>
+          <td style="color:var(--f-purple);font-family:'Space Mono',monospace;">Nuclear</td>
+          <td>核能 <span style="color:var(--muted);font-size:0.75rem;">hé néng</span></td>
+          <td>Energy stored in the nucleus</td>
+          <td style="color:rgba(238,242,248,0.6);">Uranium fuel, Sun 铀燃料、太阳</td>
+        </tr>
+        <tr>
+          <td style="color:var(--f-blue);font-family:'Space Mono',monospace;">Electrostatic</td>
+          <td>静电能 <span style="color:var(--muted);font-size:0.75rem;">jìng diàn néng</span></td>
+          <td>Energy stored in electric fields</td>
+          <td style="color:rgba(238,242,248,0.6);">Charged capacitor, lightning 闪电</td>
+        </tr>
+        <tr>
+          <td style="color:var(--f-teal);font-family:'Space Mono',monospace;">Magnetic</td>
+          <td>磁能 <span style="color:var(--muted);font-size:0.75rem;">cí néng</span></td>
+          <td>Energy stored in magnetic fields</td>
+          <td style="color:rgba(238,242,248,0.6);">Electromagnet, bar magnet 电磁铁</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:16px;">
+    <div style="font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--f-yellow);margin-bottom:14px;">🔄 The 4 Transfer Pathways 四种转移途径</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;">
+      <div style="padding:13px;background:rgba(45,212,191,0.06);border:1px solid rgba(45,212,191,0.2);border-radius:8px;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--f-teal);margin-bottom:6px;">⚙️ Mechanical 机械</div>
+        <div style="font-size:0.78rem;color:rgba(238,242,248,0.7);line-height:1.6;">By a force causing motion. e.g. pushing, pulling, compression. 通过力引起运动，如推、拉、压缩。</div>
+      </div>
+      <div style="padding:13px;background:rgba(253,224,71,0.06);border:1px solid rgba(253,224,71,0.2);border-radius:8px;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--f-yellow);margin-bottom:6px;">⚡ Electrical 电</div>
+        <div style="font-size:0.78rem;color:rgba(238,242,248,0.7);line-height:1.6;">By an electric current flowing through a circuit. e.g. motor, heater, light bulb. 通过电路中的电流，如电机、加热器、灯泡。</div>
+      </div>
+      <div style="padding:13px;background:rgba(248,113,113,0.06);border:1px solid rgba(248,113,113,0.2);border-radius:8px;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--f-red);margin-bottom:6px;">🔥 Heating 加热</div>
+        <div style="font-size:0.78rem;color:rgba(238,242,248,0.7);line-height:1.6;">By conduction, convection or radiation. Energy flows from hot to cold. 通过传导、对流或辐射，能量从热处流向冷处。</div>
+      </div>
+      <div style="padding:13px;background:rgba(192,132,252,0.06);border:1px solid rgba(192,132,252,0.2);border-radius:8px;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--f-purple);margin-bottom:6px;">🌊 Radiation 辐射</div>
+        <div style="font-size:0.78rem;color:rgba(238,242,248,0.7);line-height:1.6;">By waves — light, sound, infrared, etc. e.g. solar panels, speakers. 通过波——光、声、红外线等，如太阳能板、扬声器。</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding:13px 17px;background:rgba(253,224,71,0.05);border:1px solid rgba(253,224,71,0.2);border-radius:9px;">
+      <div style="font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--f-yellow);margin-bottom:8px;">💡 Example Descriptions 示例描述</div>
+      <div style="font-size:0.8rem;color:rgba(238,242,248,0.75);line-height:2.0;">
+        <span style="color:var(--f-teal);">Burning fuel:</span> Chemical store → Thermal store of surroundings + gases (by heating) 燃烧：化学能→热能（加热）<br>
+        <span style="color:var(--f-teal);">Falling ball:</span> Gravitational PE store → Kinetic store (by mechanical work) 落球：重力势能→动能（机械）<br>
+        <span style="color:var(--f-teal);">Electric heater:</span> Chemical store (battery) → Thermal store (by electrical) 电加热器：化学能→热能（电）<br>
+        <span style="color:var(--f-teal);">Solar cell:</span> Light radiation → Electrical (chemical in battery) 太阳能电池：光辐射→电能
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EQUATIONS ══ -->
+<div class="section" id="section-equations">
+  <div class="section-title">Key Equations</div>
+  <div class="section-cn">关键公式 — <span style="color:var(--f-red)">RECALL</span> = must memorise · <span style="color:var(--f-green)">GIVEN</span> = provided in exam</div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.1.1</div>
+    <div class="eq-name">Kinetic Energy <span class="eq-badge given">GIVEN</span></div>
+    <div class="eq-name-cn">动能</div>
+    <div class="eq-formula">Eₖ = ½ × m × v²</div>
+    <div class="eq-vars">
+      <span>Eₖ</span> = kinetic energy 动能 (J)<br>
+      <span>m</span> = mass 质量 (kg)<br>
+      <span>v</span> = speed/velocity 速度 (m/s)
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        A 2 kg ball moves at 6 m/s. Find its kinetic energy.<br>
+        <span class="step">Eₖ = ½ × 2 × 6² = ½ × 2 × 36 = </span><strong style="color:var(--f-teal)">36 J</strong>
+      </div>
+      <div class="we-cn">2 kg球以6 m/s运动：Eₖ = ½ × 2 × 36 = 36 J</div>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.1.1</div>
+    <div class="eq-name">Gravitational Potential Energy <span class="eq-badge given">GIVEN</span></div>
+    <div class="eq-name-cn">重力势能</div>
+    <div class="eq-formula">Eₚ = m × g × h</div>
+    <div class="eq-vars">
+      <span>Eₚ</span> = gravitational potential energy 重力势能 (J)<br>
+      <span>m</span> = mass 质量 (kg)<br>
+      <span>g</span> = gravitational field strength 引力场强度 = 10 N/kg (on Earth)<br>
+      <span>h</span> = height above ground 高于地面的高度 (m)
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        A 5 kg object is lifted 3 m. g = 10 N/kg. Find the GPE gained.<br>
+        <span class="step">Eₚ = 5 × 10 × 3 = </span><strong style="color:var(--f-teal)">150 J</strong>
+      </div>
+      <div class="we-cn">5 kg物体升高3 m：Eₚ = 5 × 10 × 3 = 150 J</div>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.1.1</div>
+    <div class="eq-name">Elastic Potential Energy <span class="eq-badge given">GIVEN</span></div>
+    <div class="eq-name-cn">弹性势能</div>
+    <div class="eq-formula">Eₑ = ½ × k × x²</div>
+    <div class="eq-vars">
+      <span>Eₑ</span> = elastic potential energy 弹性势能 (J)<br>
+      <span>k</span> = spring constant 弹簧常数 (N/m)<br>
+      <span>x</span> = extension or compression 伸长量或压缩量 (m) — must be within limit of proportionality
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        A spring (k = 50 N/m) is stretched by 0.4 m. Find the elastic PE.<br>
+        <span class="step">Eₑ = ½ × 50 × 0.4² = ½ × 50 × 0.16 = </span><strong style="color:var(--f-teal)">4 J</strong>
+      </div>
+      <div class="we-cn">弹簧k=50 N/m，拉伸0.4 m：Eₑ = ½ × 50 × 0.16 = 4 J</div>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.1.2</div>
+    <div class="eq-name">Specific Heat Capacity <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">比热容</div>
+    <div class="eq-formula">E = m × c × Δθ</div>
+    <div class="eq-vars">
+      <span>E</span> = change in thermal energy 热能变化 (J)<br>
+      <span>m</span> = mass 质量 (kg)<br>
+      <span>c</span> = specific heat capacity 比热容 (J/kg°C)<br>
+      <span>Δθ</span> = temperature change 温度变化 (°C)
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        How much energy to heat 2 kg of water from 20°C to 80°C? (c = 4200 J/kg°C)<br>
+        <span class="step">Δθ = 80 − 20 = 60°C</span><br>
+        <span class="step">E = 2 × 4200 × 60 = </span><strong style="color:var(--f-teal)">504,000 J (504 kJ)</strong>
+      </div>
+      <div class="we-cn">2 kg水从20°C加热到80°C：Δθ=60°C，E = 2 × 4200 × 60 = 504,000 J</div>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.1.1</div>
+    <div class="eq-name">Work Done / Energy Transferred <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">做功/能量转移</div>
+    <div class="eq-formula">W = F × d</div>
+    <div class="eq-vars">
+      <span>W</span> = work done = energy transferred 做功=能量转移 (J)<br>
+      <span>F</span> = force 力 (N)<br>
+      <span>d</span> = distance moved in direction of force 沿力方向的移动距离 (m)
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        A 30 N force moves a box 5 m. How much work is done?<br>
+        <span class="step">W = 30 × 5 = </span><strong style="color:var(--f-teal)">150 J</strong>
+      </div>
+      <div class="we-cn">30 N力移动5 m：W = 30 × 5 = 150 J</div>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.1.1</div>
+    <div class="eq-name">Power <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">功率</div>
+    <div class="eq-formula">P = E / t &nbsp;&nbsp; or &nbsp;&nbsp; P = W / t</div>
+    <div class="eq-vars">
+      <span>P</span> = power 功率 (W — watts)<br>
+      <span>E</span> or <span>W</span> = energy transferred / work done 能量转移/做功 (J)<br>
+      <span>t</span> = time 时间 (s)
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        A motor transfers 6000 J in 30 s. What is its power?<br>
+        <span class="step">P = 6000 ÷ 30 = </span><strong style="color:var(--f-teal)">200 W</strong>
+      </div>
+      <div class="we-cn">电机在30秒内转移6000 J：P = 6000 ÷ 30 = 200 W</div>
+    </div>
+  </div>
+
+  <div class="eq-card">
+    <div class="spec-ref">AQA 4.1.1</div>
+    <div class="eq-name">Efficiency <span class="eq-badge recall">RECALL</span></div>
+    <div class="eq-name-cn">效率</div>
+    <div class="eq-formula">efficiency = useful Eₒᵤₜ / total Eᵢₙ</div>
+    <div class="eq-vars">
+      <span>Efficiency</span> as a decimal (0 to 1) or multiply by 100 for % 小数（0到1）或乘以100得到百分比<br>
+      <span>Useful output energy</span> = energy usefully transferred 有用输出能量<br>
+      <span>Total input energy</span> = all energy supplied 总输入能量<br>
+      <span style="font-size:0.75rem;color:var(--muted)">Can also use power: efficiency = useful power output ÷ total power input</span>
+    </div>
+    <div class="worked-ex">
+      <div class="we-title">▸ WORKED EXAMPLE 解题示例</div>
+      <div class="we-body">
+        A motor takes in 500 J and does 375 J of useful work. Find the efficiency.<br>
+        <span class="step">Efficiency = 375 ÷ 500 = 0.75 = </span><strong style="color:var(--f-teal)">75%</strong><br>
+        <span class="step">Wasted energy = 500 − 375 = 125 J</span>
+      </div>
+      <div class="we-cn">电机输入500 J，有用输出375 J：效率 = 375 ÷ 500 = 0.75 = 75%，浪费125 J</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ GLOSSARY ══ -->
+<div class="section" id="section-glossary">
+  <div class="section-title">Glossary</div>
+  <div class="section-cn">词汇表 — Search by English, Chinese or definition · 用英文、中文或定义搜索</div>
+  <input class="search-box" id="glossarySearch" placeholder="Search terms... 搜索术语..." oninput="filterGlossary()">
+  <div style="overflow-x:auto;">
+    <table class="glossary-table">
+      <thead><tr><th>Term 术语</th><th>Chinese 中文</th><th>Definition 定义</th></tr></thead>
+      <tbody id="glossaryBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="section" id="section-quiz">
+  <div class="section-title">Quiz</div>
+  <div class="section-cn">测验 — 12 questions covering AQA 4.1 Energy · 12道能量题</div>
+  <div class="quiz-container">
+    <div id="quizActive">
+      <div class="quiz-progress">
+        <span class="progress-text" id="qProgress">Q1 / 12</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:8%"></div></div>
+        <span class="score-display" id="scoreDisplay">Score: 0</span>
+      </div>
+      <div class="question-box">
+        <div class="question-text" id="questionText"></div>
+        <div class="question-cn" id="questionCN"></div>
+      </div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question → 下一题</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="result-cn" id="resultCN"></div>
+      <button class="restart-btn" onclick="restartQuiz()">Try Again 再试一次</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showTab(e,id){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  e.currentTarget.classList.add('active');
+  document.getElementById('section-'+id).classList.add('active');
+}
+function toggleCard(card){card.classList.toggle('expanded');}
+function showFBD(e,id){
+  document.querySelectorAll('.fbd-tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.fbd-diagram').forEach(function(d){d.classList.remove('active');});
+  e.currentTarget.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+var glossaryData=[
+  {en:'Energy Store',cn:'能量存储',py:'néng liàng cún chǔ',def:'One of 8 ways energy is stored: kinetic, gravitational PE, elastic PE, chemical, thermal, nuclear, electrostatic, magnetic.',defCN:'八种能量存储方式之一：动能、重力势能、弹性势能、化学能、热能、核能、静电能、磁能。'},
+  {en:'Kinetic Energy',cn:'动能',py:'dòng néng',def:'Energy of a moving object. Eₖ = ½mv². Depends on both mass and speed squared.',defCN:'运动物体的能量。Eₖ = ½mv²。与质量和速度的平方成正比。'},
+  {en:'Gravitational Potential Energy',cn:'重力势能',py:'zhòng lì shì néng',def:'Energy stored due to an object\'s height above the ground. Eₚ = mgh.',defCN:'由于物体在地面以上的高度而储存的能量。Eₚ = mgh。'},
+  {en:'Elastic Potential Energy',cn:'弹性势能',py:'tán xìng shì néng',def:'Energy stored in a stretched or compressed object (within the limit of proportionality). Eₑ = ½kx².',defCN:'储存在拉伸或压缩物体中的能量（在比例极限内）。Eₑ = ½kx²。'},
+  {en:'Chemical Energy',cn:'化学能',py:'huà xué néng',def:'Energy stored in chemical bonds. Released by reactions such as burning, digestion, or battery discharge.',defCN:'储存在化学键中的能量，通过燃烧、消化或电池放电等反应释放。'},
+  {en:'Thermal Energy (Internal Energy)',cn:'热能（内能）',py:'rè néng',def:'The total kinetic and potential energy of all the particles in a substance. Increases when a substance is heated.',defCN:'物质中所有粒子的动能和势能之和，加热物质时增加。'},
+  {en:'Conservation of Energy',cn:'能量守恒',py:'néng liàng shǒu héng',def:'Energy cannot be created or destroyed. The total energy in a closed system is always constant.',defCN:'能量不能被创造或消灭，封闭系统中的总能量始终不变。'},
+  {en:'Dissipation',cn:'耗散',py:'hào sàn',def:'Energy transferred to useless stores (usually thermal energy of the surroundings). Dissipated energy cannot be recovered.',defCN:'转移到无用存储中的能量（通常是环境热能），耗散的能量无法回收。'},
+  {en:'Useful Energy',cn:'有用能量',py:'yǒu yòng néng liàng',def:'The energy transferred to the desired store. The rest is wasted energy.',defCN:'转移到所需存储的能量，其余为浪费的能量。'},
+  {en:'Efficiency',cn:'效率',py:'xiào lǜ',def:'The fraction of total input energy that is usefully transferred. Efficiency = useful output ÷ total input. Always between 0 and 1 (0–100%).',defCN:'总输入能量中有效转移的比例。效率=有用输出÷总输入，始终在0到1之间（0–100%）。'},
+  {en:'Power',cn:'功率',py:'gōng lǜ',def:'The rate of energy transfer. P = E/t. Unit: watt (W). 1 W = 1 J per second.',defCN:'能量转移的速率。P = E/t。单位：瓦特（W）。1 W = 每秒1 J。'},
+  {en:'Work Done',cn:'做功',py:'zuò gōng',def:'Energy transferred when a force causes motion. W = Fd. Unit: joule (J). Equal to energy transferred.',defCN:'力引起运动时转移的能量。W = Fd。单位：焦耳（J），等于转移的能量。'},
+  {en:'Specific Heat Capacity (c)',cn:'比热容',py:'bǐ rè róng',def:'Energy needed to raise 1 kg of a substance by 1°C. E = mcΔθ. Unit: J/kg°C. Water: 4200 J/kg°C.',defCN:'将1千克物质升温1°C所需的能量。E = mcΔθ。单位：J/kg°C。水：4200 J/kg°C。'},
+  {en:'Sankey Diagram',cn:'桑基图',py:'sāng jī tú',def:'A diagram where arrow widths are proportional to the energy they represent. Shows useful and wasted energy transfers.',defCN:'箭头宽度与其代表能量成正比的图，显示有用和浪费的能量转移。'},
+  {en:'Renewable Energy',cn:'可再生能源',py:'kě zài shēng néng yuán',def:'Energy from sources that will not run out and are naturally replenished: solar, wind, HEP, tidal, wave, geothermal, biofuel.',defCN:'来自不会耗尽且自然补充的能源：太阳能、风能、水电、潮汐能、波浪能、地热能、生物燃料。'},
+  {en:'Non-Renewable Energy',cn:'不可再生能源',py:'bù kě zài shēng néng yuán',def:'Energy from sources that will eventually run out: coal, oil, natural gas, nuclear fuel (uranium).',defCN:'来自最终会耗尽的能源：煤炭、石油、天然气、核燃料（铀）。'},
+  {en:'Fossil Fuels',cn:'化石燃料',py:'huà shí rán liào',def:'Coal, oil, and natural gas — formed from ancient organic matter over millions of years. Burning releases CO₂, contributing to climate change.',defCN:'煤炭、石油和天然气——由数百万年前的古代有机物形成。燃烧释放CO₂，导致气候变化。'},
+  {en:'Joule (J)',cn:'焦耳',py:'jiāo ěr',def:'The SI unit of energy and work. 1 J = energy transferred when a 1 N force moves 1 m.',defCN:'能量和功的国际单位。1 J = 1 N的力移动1 m时转移的能量。'},
+  {en:'Watt (W)',cn:'瓦特',py:'wǎ tè',def:'The SI unit of power. 1 W = 1 J/s. 1 kW = 1000 W. 1 MW = 10⁶ W.',defCN:'功率的国际单位。1 W = 1 J/s。1 kW = 1000 W。1 MW = 10⁶ W。'},
+  {en:'Internal Energy',cn:'内能',py:'nèi néng',def:'The total kinetic and potential energy of all particles in a system. Heating increases internal energy.',defCN:'系统中所有粒子动能和势能的总和，加热会增加内能。'},
+  {en:'Temperature',cn:'温度',py:'wēn dù',def:'A measure of the average kinetic energy of the particles in a substance. Not the same as thermal energy.',defCN:'物质中粒子平均动能的度量，与热能不同。'},
+  {en:'U-value',cn:'热传导系数',py:'rè chuán dǎo xì shù',def:'A measure of how quickly energy is transferred through a material. Lower U-value = better insulator.',defCN:'衡量材料传热速度的值，U值越低=绝热性越好。'},
+  {en:'Hydroelectric Power (HEP)',cn:'水力发电',py:'shuǐ lì fā diàn',def:'Electricity generated using the kinetic and potential energy of flowing or falling water. Renewable, reliable, no CO₂ emissions.',defCN:'利用流动或下落水的动能和势能发电，可再生、可靠、无CO₂排放。'},
+  {en:'Biofuel',cn:'生物燃料',py:'shēng wù rán liào',def:'Fuel made from organic material (plants, animal waste). Renewable but releases CO₂ when burned — though plants absorb CO₂ as they grow.',defCN:'由有机材料（植物、动物废物）制成的燃料，可再生但燃烧时释放CO₂，不过植物生长时会吸收CO₂。'},
+];
+
+function populateGlossary(data){document.getElementById('glossaryBody').innerHTML=data.map(function(item){return'<tr><td><div class="gl-en">'+item.en+'</div></td><td><div class="gl-cn">'+item.cn+'</div><div class="gl-py">'+item.py+'</div></td><td><div class="gl-def">'+item.def+'</div><div class="gl-def-cn">'+item.defCN+'</div></td></tr>';}).join('');}
+function filterGlossary(){var q=document.getElementById('glossarySearch').value.toLowerCase();populateGlossary(glossaryData.filter(function(item){return item.en.toLowerCase().includes(q)||item.cn.includes(q)||item.py.toLowerCase().includes(q)||item.def.toLowerCase().includes(q);}));}
+populateGlossary(glossaryData);
+
+var quizQuestions=[
+  {q:'A 3 kg ball moves at 4 m/s. What is its kinetic energy?',qCN:'一个3千克的球以4 m/s运动，动能是多少？',
+   opts:[{t:'12 J',c:false},{t:'24 J 正确',c:true},{t:'48 J',c:false},{t:'6 J',c:false}],
+   fb:'Eₖ = ½mv² = ½ × 3 × 4² = ½ × 3 × 16 = 24 J. Remember to square the velocity first!',fbCN:'Eₖ = ½ × 3 × 16 = 24 J。记住先对速度求平方！'},
+
+  {q:'A 5 kg object is raised 8 m. g = 10 N/kg. What is its gravitational PE?',qCN:'5千克物体升高8米，g = 10 N/kg，重力势能是多少？',
+   opts:[{t:'40 J',c:false},{t:'400 J 正确',c:true},{t:'4 J',c:false},{t:'80 J',c:false}],
+   fb:'Eₚ = mgh = 5 × 10 × 8 = 400 J. All three values must be multiplied together.',fbCN:'Eₚ = mgh = 5 × 10 × 8 = 400 J，三个数值都要相乘。'},
+
+  {q:'What does the width of an arrow on a Sankey diagram represent?',qCN:'桑基图中箭头的宽度代表什么？',
+   opts:[{t:'The speed of energy transfer 能量转移的速度',c:false},{t:'The direction of transfer 转移方向',c:false},{t:'The amount of energy 能量的多少',c:true},{t:'The time taken 所用时间',c:false}],
+   fb:'In a Sankey diagram, arrow widths are proportional to the amount of energy. Wider arrows = more energy. The total width of all output arrows must equal the input arrow width.',fbCN:'桑基图中箭头宽度与能量成正比，箭头越宽=能量越多。所有输出箭头宽度之和必须等于输入箭头宽度。'},
+
+  {q:'A device has a total input of 400 J and a useful output of 300 J. What is its efficiency?',qCN:'设备总输入400 J，有用输出300 J，效率是多少？',
+   opts:[{t:'0.50 (50%)',c:false},{t:'0.75 (75%) 正确',c:true},{t:'1.33 (133%)',c:false},{t:'0.25 (25%)',c:false}],
+   fb:'Efficiency = useful output ÷ total input = 300 ÷ 400 = 0.75 = 75%. Efficiency can never be greater than 1 (100%) due to conservation of energy.',fbCN:'效率 = 有用输出 ÷ 总输入 = 300 ÷ 400 = 0.75 = 75%。由于能量守恒，效率永远不能大于1。'},
+
+  {q:'How much energy is needed to heat 3 kg of water from 20°C to 70°C? (c = 4200 J/kg°C)',qCN:'将3千克水从20°C加热到70°C需要多少能量？(c = 4200 J/kg°C)',
+   opts:[{t:'12,600 J',c:false},{t:'882,000 J',c:false},{t:'630,000 J 正确',c:true},{t:'210,000 J',c:false}],
+   fb:'Δθ = 70 − 20 = 50°C. E = mcΔθ = 3 × 4200 × 50 = 630,000 J (630 kJ).',fbCN:'Δθ = 50°C，E = mcΔθ = 3 × 4200 × 50 = 630,000 J (630 kJ)。'},
+
+  {q:'Which statement correctly describes conservation of energy?',qCN:'哪个陈述正确描述了能量守恒？',
+   opts:[{t:'Energy is used up by devices 能量被设备消耗',c:false},{t:'Energy can be created in a reaction 能量可以在反应中创造',c:false},{t:'Energy cannot be created or destroyed, only transferred between stores 能量不能被创造或消灭，只能在存储间转移',c:true},{t:'Useful energy always equals input energy 有用能量总等于输入能量',c:false}],
+   fb:'Energy cannot be created or destroyed — it is always transferred between stores or dissipated. "Used up" is incorrect; energy is transformed, not destroyed.',fbCN:'能量不能被创造或消灭——它总是在存储间转移或耗散。"消耗"是错误的；能量是转变的，不是消灭的。'},
+
+  {q:'A motor uses 600 W for 20 seconds. How much energy is transferred?',qCN:'电机以600 W运行20秒，转移了多少能量？',
+   opts:[{t:'30 J',c:false},{t:'12,000 J 正确',c:true},{t:'620 J',c:false},{t:'1200 J',c:false}],
+   fb:'E = P × t = 600 × 20 = 12,000 J. Remember: P = E/t rearranges to E = Pt.',fbCN:'E = P × t = 600 × 20 = 12,000 J。记住：P = E/t 变形得 E = Pt。'},
+
+  {q:'Which energy resource is BOTH renewable AND reliable (predictable)?',qCN:'哪种能源既可再生又可靠（可预测）？',
+   opts:[{t:'Solar 太阳能',c:false},{t:'Wind 风能',c:false},{t:'Tidal 潮汐能',c:true},{t:'Coal 煤炭',c:false}],
+   fb:'Tidal energy is both renewable and highly predictable (tides follow astronomical patterns). Solar and wind are renewable but intermittent (weather-dependent). Coal is reliable but non-renewable.',fbCN:'潮汐能既可再生又可预测（潮汐遵循天文规律）。太阳能和风能可再生但不稳定（依赖天气）。煤炭可靠但不可再生。'},
+
+  {q:'A ball falls from rest. Which statement is correct (assuming no air resistance)?',qCN:'球从静止开始自由下落（假设无空气阻力），哪个陈述正确？',
+   opts:[{t:'KE stays constant 动能保持不变',c:false},{t:'GPE increases as it falls 下落时重力势能增加',c:false},{t:'GPE lost = KE gained (total mechanical energy conserved) 重力势能损失=动能增加（机械能守恒）',c:true},{t:'Total energy decreases 总能量减少',c:false}],
+   fb:'With no air resistance, all GPE converts to KE: GPE lost = KE gained (total mechanical energy is conserved). With air resistance, some energy becomes thermal energy of the air.',fbCN:'无空气阻力时，所有重力势能转化为动能：GPE损失=KE增加（机械能守恒）。有空气阻力时，部分能量转化为空气热能。'},
+
+  {q:'What is the main advantage of nuclear power over fossil fuels?',qCN:'核电相比化石燃料的主要优势是什么？',
+   opts:[{t:'It produces no waste 不产生废物',c:false},{t:'It produces very low CO₂ emissions during operation 运行时CO₂排放量极低',c:true},{t:'It is renewable 可再生',c:false},{t:'It is cheaper to build 建设成本更低',c:false}],
+   fb:'Nuclear power produces very low CO₂ emissions during operation (no burning), making it low-carbon. However, it produces radioactive waste and is non-renewable (uses uranium). It is also expensive and slow to build.',fbCN:'核电运行时CO₂排放量极低（无燃烧），属于低碳能源。但会产生放射性废料且不可再生（使用铀），建设成本高且周期长。'},
+
+  {q:'A spring has k = 200 N/m and is compressed by 0.1 m. What is the elastic PE stored?',qCN:'弹簧k = 200 N/m，被压缩0.1米，储存的弹性势能是多少？',
+   opts:[{t:'20 J',c:false},{t:'10 J',c:false},{t:'1 J 正确',c:true},{t:'0.5 J',c:false}],
+   fb:'Eₑ = ½kx² = ½ × 200 × 0.1² = ½ × 200 × 0.01 = 1 J. Remember to square the extension/compression!',fbCN:'Eₑ = ½kx² = ½ × 200 × 0.01 = 1 J。记住要对压缩量求平方！'},
+
+  {q:'Which of the following reduces energy dissipation in a building?',qCN:'以下哪项可以减少建筑物的能量耗散？',
+   opts:[{t:'Using thinner walls 使用更薄的墙壁',c:false},{t:'Removing insulation from the loft 去除阁楼隔热层',c:false},{t:'Installing double-glazed windows 安装双层玻璃窗',c:true},{t:'Opening windows in winter 冬天开窗',c:false}],
+   fb:'Double-glazed windows trap a layer of air between two panes of glass. Air is a poor conductor, so it reduces energy transfer by conduction. This keeps the building warmer and reduces heating costs and CO₂ emissions.',fbCN:'双层玻璃窗在两层玻璃之间封住一层空气，空气是不良导体，减少了传导热量损失，使建筑保持温暖，降低供暖成本和CO₂排放。'},
+];
+
+var currentQ=0,score=0,answered=false;
+function loadQuestion(){var q=quizQuestions[currentQ];document.getElementById('qProgress').textContent='Q'+(currentQ+1)+' / '+quizQuestions.length;document.getElementById('progressFill').style.width=(((currentQ+1)/quizQuestions.length)*100)+'%';document.getElementById('questionText').textContent=q.q;document.getElementById('questionCN').textContent=q.qCN;document.getElementById('feedbackBox').className='feedback-box';document.getElementById('feedbackBox').innerHTML='';document.getElementById('nextBtn').className='next-btn';answered=false;document.getElementById('optionsGrid').innerHTML=q.opts.map(function(opt,i){return'<button class="option-btn" onclick="selectAnswer(this,'+opt.c+','+i+')">'+opt.t+'</button>';}).join('');}
+function selectAnswer(btn,correct,idx){if(answered)return;answered=true;var q=quizQuestions[currentQ];document.querySelectorAll('.option-btn').forEach(function(b,i){b.disabled=true;if(quizQuestions[currentQ].opts[i].c)b.classList.add('correct');});var fb=document.getElementById('feedbackBox');if(correct){score++;btn.classList.add('correct');document.getElementById('scoreDisplay').textContent='Score: '+score;fb.className='feedback-box correct show';fb.innerHTML='&#10003; Correct! &#27491;&#30830;&#65281;<br><small>'+q.fb+'</small><br><small style="color:rgba(74,222,128,0.7)">'+q.fbCN+'</small>';}else{btn.classList.add('wrong');fb.className='feedback-box wrong show';fb.innerHTML='&#10007; Not quite. &#19981;&#22826;&#23545;&#12290;<br><small>'+q.fb+'</small><br><small style="color:rgba(248,113,113,0.7)">'+q.fbCN+'</small>';}document.getElementById('nextBtn').className='next-btn show';}
+function nextQuestion(){currentQ++;if(currentQ>=quizQuestions.length){showResult();}else{loadQuestion();}}
+function showResult(){document.getElementById('quizActive').style.display='none';var res=document.getElementById('quizResult');res.className='quiz-result show';var pct=Math.round((score/quizQuestions.length)*100);document.getElementById('resultScore').textContent=score+' / '+quizQuestions.length;var msg,cn;if(pct>=80){msg='Excellent! Outstanding work! &#127775;';cn='&#22826;&#26834;&#20102;&#65281;&#25104;&#32489;&#20511;&#31199;&#65281;';}else if(pct>=60){msg='Good effort! Keep revising. &#128077;';cn='&#24456;&#22909;&#65281;&#32487;&#32493;&#22797;&#32722;&#12290;';}else{msg='Keep practising! &#128170;';cn='&#32487;&#32493;&#32451;&#20064;&#65281;';}document.getElementById('resultMsg').innerHTML=msg;document.getElementById('resultCN').innerHTML=cn;}
+function restartQuiz(){currentQ=0;score=0;document.getElementById('scoreDisplay').textContent='Score: 0';document.getElementById('quizActive').style.display='block';document.getElementById('quizResult').className='quiz-result';loadQuestion();}
+loadQuestion();
+</script>
+</body>
+</html>
